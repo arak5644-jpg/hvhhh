@@ -1,0 +1,20 @@
+here@echo off
+cd /d %~dp0
+where java >nul 2>nul || (
+  echo Java مو منصب، راح انصبه...
+  winget install -e --id EclipseAdoptium.Temurin.21.JDK
+  echo خلص التنصيب. سكّر هذي النافذة وشغل الملف مرة ثانية.
+  pause
+  exit /b
+)
+call gradlew.bat build
+if errorlevel 1 (
+  echo.
+  echo البناء فشل. انسخ الخطأ وابعته.
+  pause
+  exit /b 1
+)
+copy /Y build\libs\exosware-1.0.0.jar exosware-modded.jar
+echo.
+echo خلص! الملف: exosware-modded.jar
+pause
